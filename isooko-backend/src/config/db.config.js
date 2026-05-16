@@ -1,28 +1,11 @@
-const mysql = require('mysql2/promise');
+const { Pool } = require('pg');
 require('dotenv').config();
 
-async function createPool() {
-  const pool = mysql.createPool({
-    host: process.env.DB_HOST || 'localhost',
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0,
-    dateStrings: true,
-  });
-  return pool;
-}
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_URL && process.env.DATABASE_URL.includes('sslmode=require')
+    ? { rejectUnauthorized: false }
+    : false,
+});
 
-async function getPool() {
-  if (!global._pool) {
-    global._pool = await createPool();
-  }
-  return global._pool;
-}
-
-// For initialization, export a function that can connect without specific database
-module.exports = {
-  getPool,
-  createPool,
-};
+module.exports = pool;

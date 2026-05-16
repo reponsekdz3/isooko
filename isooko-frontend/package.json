@@ -11,6 +11,7 @@
     "format": "prettier --write src/**/*.{js,jsx,css,scss,md}"
   },
   "dependencies": {
+    "@tailwindcss/typography": "^0.5.19",
     "axios": "^1.5.0",
     "date-fns": "^3.0.0",
     "lodash.debounce": "^4.0.8",

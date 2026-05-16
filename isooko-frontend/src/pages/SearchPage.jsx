@@ -127,7 +127,7 @@ const SearchPage = () => {
           </>
         )}
 
-        {(results.length === 0 && !loading && query) || (results.length === 0 && !loading && !query && featuredArticles.length === 0)} && (
+        {((results.length === 0 && !loading && query) || (results.length === 0 && !loading && !query && featuredArticles.length === 0)) && (
           <div className="text-center py-12">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               No results found

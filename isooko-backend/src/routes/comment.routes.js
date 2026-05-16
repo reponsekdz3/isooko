@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const commentController = require('../controllers/comment.controller');
-const auth = require('../middleware/auth.middleware');
+const { auth } = require('../middleware/auth.middleware');
 
 router.get('/article/:articleId', commentController.getComments);
 router.post('/', auth, commentController.createComment);

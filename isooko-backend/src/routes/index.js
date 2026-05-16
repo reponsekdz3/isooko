@@ -5,7 +5,7 @@ const commentController = require('../controllers/comment.controller');
 const bookmarkController = require('../controllers/bookmark.controller');
 const userController = require('../controllers/user.controller');
 const authController = require('../controllers/auth.controller');
-const auth = require('../middleware/auth.middleware');
+const { auth } = require('../middleware/auth.middleware');
 const admin = require('../middleware/admin.middleware');
 
 module.exports = (app) => {

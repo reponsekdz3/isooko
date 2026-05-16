@@ -13,7 +13,7 @@ import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import WriteArticlePage from './pages/WriteArticlePage';
-import { ToastContainer } from 'react-hot-toast';
+import { Toaster } from 'react-hot-toast';
 
 function App() {
   return (
@@ -42,7 +42,7 @@ function App() {
               </Routes>
             </main>
             <Footer />
-            <ToastContainer position="top-center" />
+            <Toaster position="top-center" />
           </div>
         </ArticleProvider>
       </AuthProvider>

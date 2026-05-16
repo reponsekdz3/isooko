@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const articleController = require('../controllers/article.controller');
-const auth = require('../middleware/auth.middleware');
+const { auth } = require('../middleware/auth.middleware');
 const admin = require('../middleware/admin.middleware');
 
 // GET /api/v1/news - Homepage feed

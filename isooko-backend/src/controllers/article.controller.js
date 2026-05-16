@@ -188,3 +188,54 @@ exports.addView = async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 };
+
+exports.createArticle = async (req, res) => {
+  try {
+    const { title, subtitle, content, excerpt, featured_image, thumbnail, category_id, status, is_featured, is_breaking, is_pinned, tags } = req.body;
+    if (!title || !content) {
+      return res.status(400).json({ success: false, message: 'Title and content are required' });
+    }
+
+    const slug = slugify(title, { lower: true, strict: true }) + '-' + Date.now();
+    const articleId = await articleModel.create({
+      title, slug, subtitle, content, excerpt, featured_image, thumbnail,
+      author_id: req.user.id, category_id, status: status || 'draft',
+      is_featured: is_featured || false, is_breaking: is_breaking || false, is_pinned: is_pinned || false,
+    });
+
+    if (tags && tags.length > 0) {
+      const tagObjects = await Promise.all(tags.map(t => categoryModel.getOrCreateTag(t)));
+      await articleModel.addTags(articleId, tagObjects.map(t => t.id));
+    }
+
+    res.status(201).json({ success: true, data: { id: articleId, slug }, message: 'Article created' });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+exports.updateArticle = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const updated = await articleModel.update(id, req.body);
+    if (!updated) {
+      return res.status(404).json({ success: false, message: 'Article not found' });
+    }
+    res.json({ success: true, message: 'Article updated' });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
+exports.deleteArticle = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const deleted = await articleModel.delete(id);
+    if (!deleted) {
+      return res.status(404).json({ success: false, message: 'Article not found' });
+    }
+    res.json({ success: true, message: 'Article deleted' });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
