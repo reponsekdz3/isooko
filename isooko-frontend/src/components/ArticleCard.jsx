@@ -1,80 +1,144 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FiShare2, FiBookmark } from 'react-icons/fi';
+import { FiShare2, FiBookmark, FiEye, FiMessageSquare, FiClock } from 'react-icons/fi';
 import { formatDistanceToNow } from 'date-fns';
+import toast from 'react-hot-toast';
+import { bookmarkAPI } from '../services/api.service';
+import { useAuth } from '../context/AuthContext';
 
-const ArticleCard = ({ article }) => {
+const readingTime = (content = '') => {
+  const words = content.replace(/<[^>]*>/g, '').split(/\s+/).length;
+  return Math.max(1, Math.ceil(words / 200));
+};
+
+const ArticleCard = ({ article, horizontal = false }) => {
+  const { user } = useAuth();
+
   const formatDate = (date) => {
-    return formatDistanceToNow(new Date(date), { addSuffix: true });
+    try { return formatDistanceToNow(new Date(date), { addSuffix: true }); } catch { return 'Recently'; }
   };
 
-  return (
-    <Link to={`/article/${article.slug}`} className="group">
-      <div className="relative">
-        {/* Image */}
-        <div className="aspect-w-16 aspect-h-9">
+  const handleBookmark = async (e) => {
+    e.preventDefault();
+    if (!user) { toast.error('Sign in to bookmark articles'); return; }
+    try {
+      await bookmarkAPI.toggleBookmark(article.id);
+      toast.success('Bookmark updated');
+    } catch { toast.error('Could not update bookmark'); }
+  };
+
+  const handleShare = (e) => {
+    e.preventDefault();
+    const url = `${window.location.origin}/article/${article.slug}`;
+    if (navigator.share) {
+      navigator.share({ title: article.title, text: article.excerpt, url }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(url).then(() => toast.success('Link copied!')).catch(() => {});
+    }
+  };
+
+  if (horizontal) {
+    return (
+      <Link to={`/article/${article.slug}`} className="group flex gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors">
+        <div className="flex-shrink-0 w-24 h-20 rounded-lg overflow-hidden">
           <img
-            src={article.thumbnail || article.featured_image || `https://picsum.photos/seed/${article.slug}/800/450`}
+            src={article.thumbnail || article.featured_image || `https://picsum.photos/seed/${article.slug}/200/160`}
             alt={article.title}
-            className="object-cover w-full h-full rounded-t-xl group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
-          {/* Badges */}
-          {article.is_breaking && (
-            <div className="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
-              BREAKING
-            </div>
+        </div>
+        <div className="flex-1 min-w-0">
+          {article.category_name && (
+            <span className="text-xs font-semibold text-primary-600">{article.category_name}</span>
           )}
-          {article.is_featured && (
-            <div className="absolute top-3 left-10 bg-primary-600 text-white text-xs font-bold px-2 py-1 rounded">
-              FEATURED
-            </div>
+          <h3 className="text-sm font-semibold text-gray-900 line-clamp-2 group-hover:text-primary-600 transition-colors mt-0.5">
+            {article.title}
+          </h3>
+          <span className="text-xs text-gray-400 mt-1 block">{formatDate(article.published_at)}</span>
+        </div>
+      </Link>
+    );
+  }
+
+  return (
+    <div className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+      <Link to={`/article/${article.slug}`} className="relative overflow-hidden block h-48">
+        <img
+          src={article.thumbnail || article.featured_image || `https://picsum.photos/seed/${article.slug}/400/280`}
+          alt={article.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className="absolute top-3 left-3 flex gap-1.5 flex-wrap">
+          {article.is_breaking && (
+            <span className="bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-md">BREAKING</span>
+          )}
+          {article.is_featured && !article.is_breaking && (
+            <span className="bg-primary-600 text-white text-xs font-bold px-2 py-0.5 rounded-md">FEATURED</span>
           )}
           {article.is_trending && (
-            <div className="absolute top-3 left-17 bg-accent-500 text-white text-xs font-bold px-2 py-1 rounded">
-              TRENDING
-            </div>
+            <span className="bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-md">TRENDING</span>
           )}
           {article.is_pinned && (
-            <div className="absolute top-3 left-24 bg-secondary-600 text-white text-xs font-bold px-2 py-1 rounded">
-              EDITOR'S PICK
-            </div>
+            <span className="bg-indigo-600 text-white text-xs font-bold px-2 py-0.5 rounded-md">EDITOR'S PICK</span>
           )}
         </div>
+      </Link>
 
-        {/* Content */}
-        <div className="p-6">
-          <div className="mb-2 flex items-center gap-2">
-            {article.category_name && (
-              <span
-                className="text-xs px-2 py-1 rounded-full"
-                style={{ backgroundColor: `${article.category_color || '#3b82f6'}20`, color: article.category_color || '#3b82f6' }}
-              >
-                {article.category_name}
-              </span>
-            )}
-            <span className="text-sm text-gray-500">{formatDate(article.published_at)}</span>
-          </div>
-          <h3 className="text-lg font-bold text-gray-900 hover:text-primary-600 transition-colors line-clamp-2">
+      <div className="p-4 flex flex-col flex-1">
+        <div className="flex items-center gap-2 mb-2">
+          {article.category_name && (
+            <span
+              className="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+              style={{ backgroundColor: `${article.category_color || '#3b82f6'}15`, color: article.category_color || '#3b82f6' }}
+            >
+              {article.category_name}
+            </span>
+          )}
+          <span className="text-xs text-gray-400">{formatDate(article.published_at)}</span>
+        </div>
+
+        <Link to={`/article/${article.slug}`} className="flex-1">
+          <h3 className="font-bold text-gray-900 leading-snug line-clamp-2 group-hover:text-primary-600 transition-colors text-[15px] mb-2">
             {article.title}
           </h3>
           {article.excerpt && (
-            <p className="mt-3 text-gray-600 line-clamp-3">
-              {article.excerpt}
-            </p>
+            <p className="text-gray-500 text-sm line-clamp-2">{article.excerpt}</p>
           )}
-          <div className="mt-4 flex items-center justify-between text-sm text-gray-500">
-            <div className="flex items-center gap-3">
-              <span>{article.view_count?.toLocaleString() || '0'} views</span>
-              <span>{article.comment_count?.toLocaleString() || '0'} comments</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <FiShare2 className="h-4 w-4 hover:text-primary-600 transition-colors cursor-pointer" />
-              <FiBookmark className="h-4 w-4 hover:text-primary-600 transition-colors cursor-pointer" />
-            </div>
+        </Link>
+
+        <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
+          <div className="flex items-center gap-3 text-xs text-gray-400">
+            <span className="flex items-center gap-1">
+              <FiEye size={12} /> {(article.view_count || 0).toLocaleString()}
+            </span>
+            <span className="flex items-center gap-1">
+              <FiMessageSquare size={12} /> {article.comment_count || 0}
+            </span>
+            {article.content && (
+              <span className="flex items-center gap-1">
+                <FiClock size={12} /> {readingTime(article.content)} min
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleShare}
+              className="p-1.5 rounded-lg text-gray-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
+              title="Share"
+            >
+              <FiShare2 size={14} />
+            </button>
+            <button
+              onClick={handleBookmark}
+              className="p-1.5 rounded-lg text-gray-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
+              title="Bookmark"
+            >
+              <FiBookmark size={14} />
+            </button>
           </div>
         </div>
       </div>
-    </Link>
+    </div>
   );
 };
 

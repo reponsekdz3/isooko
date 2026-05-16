@@ -1,89 +1,130 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 
 const Footer = () => {
+  const [email, setEmail] = useState('');
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.includes('@')) { toast.error('Enter a valid email address'); return; }
+    toast.success('Subscribed! Thank you for joining Isooko News.');
+    setEmail('');
+  };
+
   return (
-    <footer className="bg-gray-900 text-gray-300 border-t border-gray-800">
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
-          {/* About */}
-          <div>
-            <h3 className="text-white font-bold mb-4">Isooko News Hub</h3>
-            <p className="text-gray-400">
-              Delivering breaking news, in-depth analysis, and stories that matter from around the world.
-            </p>
-          </div>
-          
-          {/* Navigation */}
-          <div>
-            <h3 className="text-white font-bold mb-4">Sections</h3>
-            <ul className="space-y-2">
-              <li><a href="/world" className="hover:text-white transition-colors">World</a></li>
-              <li><a href="/politics" className="hover:text-white transition-colors">Politics</a></li>
-              <li><a href="/technology" className="hover:text-white transition-colors">Technology</a></li>
-              <li><a href="/business" className="hover:text-white transition-colors">Business</a></li>
-              <li><a href="/science" className="hover:text-white transition-colors">Science</a></li>
-              <li><a href="/health" className="hover:text-white transition-colors">Health</a></li>
-              <li><a href="/sports" className="hover:text-white transition-colors">Sports</a></li>
-              <li><a href="/entertainment" className="hover:text-white transition-colors">Entertainment</a></li>
-            </ul>
-          </div>
-          
-          {/* Company */}
-          <div>
-            <h3 className="text-white font-bold mb-4">Company</h3>
-            <ul className="space-y-2">
-              <li><a href="/about" className="hover:text-white transition-colors">About Us</a></li>
-              <li><a href="/careers" className="hover:text-white transition-colors">Careers</a></li>
-              <li><a href="/contact" className="hover:text-white transition-colors">Contact Us</a></li>
-              <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="/terms" className="hover:text-white transition-colors">Terms of Service</a></li>
-            </ul>
-          </div>
-          
-          {/* Legal */}
-          <div>
-            <h3 className="text-white font-bold mb-4">Legal</h3>
-            <ul className="space-y-2">
-              <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="/terms" className="hover:text-white transition-colors">Terms of Service</a></li>
-              <li><a href="/cookies" className="hover:text-white transition-colors">Cookie Policy</a></li>
-              <li><a href="/accessibility" className="hover:text-white transition-colors">Accessibility</a></li>
-            </ul>
-          </div>
-          
-          {/* Social */}
-          <div>
-            <h3 className="text-white font-bold mb-4">Follow Us</h3>
-            <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
-                </svg>
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path>
-                </svg>
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path>
-                </svg>
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"></path>
-                </svg>
-              </a>
+    <footer className="bg-gray-950 text-gray-400">
+      {/* Newsletter Banner */}
+      <div className="border-b border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 py-10">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="text-center md:text-left">
+              <h3 className="text-white text-xl font-bold mb-1">The Isooko Daily Brief</h3>
+              <p className="text-gray-400 text-sm">Top stories, curated for you, delivered every morning.</p>
             </div>
+            <form onSubmit={handleSubscribe} className="flex gap-2 w-full max-w-md">
+              <input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="Enter your email address"
+                className="flex-1 px-4 py-2.5 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-primary-500"
+                required
+              />
+              <button type="submit" className="px-5 py-2.5 bg-primary-600 text-white rounded-lg text-sm font-semibold hover:bg-primary-700 transition-colors whitespace-nowrap">
+                Subscribe
+              </button>
+            </form>
           </div>
         </div>
-        
-        <div className="mt-12 pt-8 border-t border-gray-800 text-center text-gray-500">
+      </div>
+
+      {/* Main Footer */}
+      <div className="max-w-7xl mx-auto px-4 py-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-10">
+          {/* Brand */}
+          <div className="col-span-2 lg:col-span-1">
+            <Link to="/" className="flex items-center gap-2 mb-4">
+              <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
+                <span className="text-white font-black text-sm">I</span>
+              </div>
+              <span className="text-white font-black text-lg">isooko</span>
+            </Link>
+            <p className="text-gray-500 text-sm leading-relaxed mb-4">
+              Delivering breaking news, in-depth analysis, and stories that matter from across Africa and the world.
+            </p>
+            <div className="flex gap-3">
+              {[
+                { icon: 'X', href: '#' },
+                { icon: 'f', href: '#' },
+                { icon: 'in', href: '#' },
+                { icon: '▶', href: '#' },
+              ].map(({ icon, href }) => (
+                <a
+                  key={icon}
+                  href={href}
+                  className="w-8 h-8 flex items-center justify-center rounded-lg bg-gray-800 text-gray-400 hover:bg-primary-600 hover:text-white transition-colors text-xs font-bold"
+                >
+                  {icon}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Sections */}
+          <div>
+            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Sections</h4>
+            <ul className="space-y-2.5">
+              {['World', 'Technology', 'Business', 'Sports', 'Health', 'Politics', 'Science', 'Entertainment'].map(s => (
+                <li key={s}>
+                  <Link to={`/category/${s.toLowerCase()}`} className="text-sm hover:text-white hover:translate-x-1 inline-block transition-all">
+                    {s}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Company</h4>
+            <ul className="space-y-2.5">
+              {[
+                { label: 'About Us', to: '/about' },
+                { label: 'Our Team', to: '/team' },
+                { label: 'Careers', to: '/careers' },
+                { label: 'Contact Us', to: '/contact' },
+                { label: 'Advertise', to: '/advertise' },
+              ].map(({ label, to }) => (
+                <li key={label}>
+                  <Link to={to} className="text-sm hover:text-white hover:translate-x-1 inline-block transition-all">{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Legal</h4>
+            <ul className="space-y-2.5">
+              {[
+                { label: 'Privacy Policy', to: '/privacy' },
+                { label: 'Terms of Service', to: '/terms' },
+                { label: 'Cookie Policy', to: '/cookies' },
+                { label: 'Accessibility', to: '/accessibility' },
+                { label: 'Ethics Policy', to: '/ethics' },
+              ].map(({ label, to }) => (
+                <li key={label}>
+                  <Link to={to} className="text-sm hover:text-white hover:translate-x-1 inline-block transition-all">{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-gray-600">
           <p>&copy; {new Date().getFullYear()} Isooko News Hub. All rights reserved.</p>
-          <p className="mt-2">
-            <a href="#" className="hover:text-white transition-colors text-gray-400">Subscribe to our newsletter</a>
-          </p>
+          <p>Made with ❤️ for African stories</p>
         </div>
       </div>
     </footer>

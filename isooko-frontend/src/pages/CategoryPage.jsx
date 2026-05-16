@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import { useArticles } from '../context/ArticleContext';
-import { FiShare2, FiBookmark } from 'react-icons/fi';
-import { formatDistanceToNow } from 'date-fns';
+import { FiGrid, FiList, FiChevronRight } from 'react-icons/fi';
 import ArticleCard from '../components/ArticleCard';
 
 const CategoryPage = () => {
@@ -10,122 +9,165 @@ const CategoryPage = () => {
   const { fetchArticlesByCategory, categories } = useArticles();
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(null);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
-  const [category, setCategory] = useState(null);
+  const [viewMode, setViewMode] = useState('grid');
+
+  const category = categories.find(c => c.slug === slug);
+
+  const load = useCallback(async (p = 1, append = false) => {
+    try {
+      if (!append) setLoading(true);
+      else setLoadingMore(true);
+      const data = await fetchArticlesByCategory(slug, p, 12);
+      setArticles(prev => append ? [...prev, ...data] : data);
+      setHasMore(data.length >= 12);
+    } catch (err) {
+      setError(err?.message || 'Failed to load articles');
+    } finally {
+      setLoading(false);
+      setLoadingMore(false);
+    }
+  }, [slug, fetchArticlesByCategory]);
 
   useEffect(() => {
-    const loadCategoryData = async () => {
-      try {
-        setLoading(true);
-        // Find category info
-        const catInfo = categories.find(c => c.slug === slug);
-        setCategory(catInfo);
-        
-        // Load articles
-        const articlesData = await fetchArticlesByCategory(slug, page);
-        setArticles(articlesData);
-        setHasMore(articlesData.length >= 12); // Assuming 12 per page
-      } catch (err) {
-        setError(err.message || 'Failed to load category');
-      } finally {
-        setLoading(false);
-      }
-    };
+    setArticles([]);
+    setPage(1);
+    setHasMore(true);
+    load(1, false);
+  }, [slug]);
 
-    loadCategoryData();
-  }, [slug, fetchArticlesByCategory, categories, page]);
-
-  const loadMore = async () => {
-    if (!hasMore || loading) return;
-    try {
-      setPage(prev => prev + 1);
-      const moreArticles = await fetchArticlesByCategory(slug, page + 1);
-      setArticles(prev => [...prev, ...moreArticles]);
-      setHasMore(moreArticles.length >= 12);
-    } catch (err) {
-      console.error('Failed to load more articles:', err);
-    }
+  const loadMore = () => {
+    const next = page + 1;
+    setPage(next);
+    load(next, true);
   };
 
-  if (loading && articles.length === 0) {
+  if (loading) {
     return (
-      <div className="min-h-[80vh] flex items-center justify-center bg-gray-50">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500"></div>
+      <div className="min-h-screen bg-gray-50">
+        <div className="h-36 bg-gray-200 animate-pulse" />
+        <div className="max-w-7xl mx-auto px-4 py-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[...Array(6)].map((_, i) => (
+            <div key={i} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 animate-pulse">
+              <div className="h-44 bg-gray-200" />
+              <div className="p-4 space-y-3">
+                <div className="h-3 bg-gray-200 rounded w-1/3" />
+                <div className="h-4 bg-gray-200 rounded" />
+                <div className="h-4 bg-gray-200 rounded w-4/5" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="min-h-[80vh] flex items-center justify-center bg-red-50">
-        <div className="text-red-600 text-center p-6">
-          <h2 className="text-xl font-bold mb-4">Category not found</h2>
-          <p className="mb-4">{error}</p>
-          <button onClick={() => window.history.back()} className="btn-primary">
-            Go Back
-          </button>
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="text-center p-8">
+          <div className="text-5xl mb-4">📂</div>
+          <h2 className="text-xl font-bold text-gray-900 mb-2">Category Not Found</h2>
+          <p className="text-gray-500 mb-6">{error}</p>
+          <Link to="/" className="btn-primary">Return Home</Link>
         </div>
       </div>
     );
   }
 
-  const formatDate = (date) => {
-    return formatDistanceToNow(new Date(date), { addSuffix: true });
-  };
-
   return (
-    <div className="min-h-[80vh] bg-white">
-      {/* Category Header */}
-      {category && (
-        <div className="bg-white shadow-sm border-b border-gray-200">
-          <div className="max-w-7xl mx-auto px-4 py-8">
-            <div className="flex items-center space-x-4">
-              <div className="w-16 h-16 flex items-center justify-center rounded-full" style={{ backgroundColor: `${category.color}20` }}>
-                <span className="text-3xl" style={{ color: category.color }}>{category.icon || '📰'}</span>
+    <div className="min-h-screen bg-gray-50">
+      {/* Category Hero */}
+      <div
+        className="relative overflow-hidden"
+        style={{ background: category ? `linear-gradient(135deg, ${category.color}22, ${category.color}08)` : 'linear-gradient(135deg, #eff6ff, #f0fdf4)' }}
+      >
+        <div className="max-w-7xl mx-auto px-4 py-12">
+          <nav className="flex items-center gap-2 text-sm text-gray-500 mb-6">
+            <Link to="/" className="hover:text-primary-600 transition-colors">Home</Link>
+            <FiChevronRight size={14} />
+            <span className="text-gray-900 font-medium">{category?.name || slug}</span>
+          </nav>
+          <div className="flex items-center gap-5">
+            {category?.icon && (
+              <div
+                className="w-20 h-20 flex items-center justify-center rounded-2xl text-4xl shadow-sm"
+                style={{ backgroundColor: `${category.color}25`, border: `2px solid ${category.color}30` }}
+              >
+                {category.icon}
               </div>
-              <div>
-                <h1 className="text-3xl font-bold text-gray-900">{category.name}</h1>
-                <p className="text-gray-600 mt-2">
-                  {category.description || 'Latest news and updates from around the world'}
-                </p>
-              </div>
+            )}
+            <div>
+              <h1 className="text-4xl font-black text-gray-900">{category?.name || slug}</h1>
+              {category?.description && (
+                <p className="text-gray-600 mt-1.5 max-w-xl">{category.description}</p>
+              )}
+              <p className="text-sm text-gray-400 mt-2">{articles.length} article{articles.length !== 1 ? 's' : ''} found</p>
             </div>
           </div>
         </div>
-      )}
+      </div>
 
-      {/* Main Content */}
+      {/* Controls & Content */}
       <div className="max-w-7xl mx-auto px-4 py-8">
-        {articles.length === 0 && !loading && (
-          <div className="text-center py-12">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">No articles found</h2>
-            <p className="text-gray-600 mb-6">
-              There are currently no articles in this category. Check back later for updates.
-            </p>
-            <a href="/" className="btn-primary">
-              Return to Homepage
-            </a>
+        {/* Toolbar */}
+        <div className="flex items-center justify-between mb-6">
+          <div className="text-sm text-gray-500">
+            Showing <strong>{articles.length}</strong> articles
           </div>
-        )}
+          <div className="flex items-center gap-1 bg-white rounded-lg border border-gray-200 p-1">
+            <button
+              onClick={() => setViewMode('grid')}
+              className={`p-2 rounded-md transition-colors ${viewMode === 'grid' ? 'bg-primary-600 text-white' : 'text-gray-500 hover:text-gray-700'}`}
+            >
+              <FiGrid size={16} />
+            </button>
+            <button
+              onClick={() => setViewMode('list')}
+              className={`p-2 rounded-md transition-colors ${viewMode === 'list' ? 'bg-primary-600 text-white' : 'text-gray-500 hover:text-gray-700'}`}
+            >
+              <FiList size={16} />
+            </button>
+          </div>
+        </div>
 
-        {!loading && articles.length > 0 && (
+        {articles.length === 0 ? (
+          <div className="text-center py-20 bg-white rounded-2xl border border-gray-100">
+            <div className="text-6xl mb-4">📰</div>
+            <h2 className="text-xl font-bold text-gray-900 mb-2">No Articles Yet</h2>
+            <p className="text-gray-500 mb-6">No articles in this category yet. Check back soon.</p>
+            <Link to="/" className="btn-primary">Browse All News</Link>
+          </div>
+        ) : (
           <>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {articles.map((article) => (
-                <ArticleCard key={article.id} article={article} />
+            <div className={
+              viewMode === 'grid'
+                ? 'grid sm:grid-cols-2 lg:grid-cols-3 gap-6'
+                : 'flex flex-col gap-4'
+            }>
+              {articles.map(a => (
+                viewMode === 'list'
+                  ? <ArticleCard key={a.id} article={a} horizontal />
+                  : <ArticleCard key={a.id} article={a} />
               ))}
             </div>
-            
+
             {hasMore && (
-              <div className="mt-8 text-center">
-                <button 
+              <div className="mt-10 text-center">
+                <button
                   onClick={loadMore}
-                  className="btn-primary px-8 py-3"
-                  disabled={loading}
+                  disabled={loadingMore}
+                  className="px-8 py-3 bg-white border-2 border-primary-600 text-primary-700 rounded-xl font-semibold hover:bg-primary-600 hover:text-white transition-all disabled:opacity-60"
                 >
-                  {loading ? 'Loading...' : 'Load More Articles'}
+                  {loadingMore ? (
+                    <span className="flex items-center gap-2">
+                      <div className="w-4 h-4 border-2 border-primary-400 border-t-primary-700 rounded-full animate-spin" />
+                      Loading...
+                    </span>
+                  ) : 'Load More Articles'}
                 </button>
               </div>
             )}
