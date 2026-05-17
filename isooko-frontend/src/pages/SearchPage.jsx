@@ -1,202 +1,203 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { useArticles } from '../context/ArticleContext';
-import { FiSearch, FiX, FiClock, FiEye } from 'react-icons/fi';
+import { newsAPI, categoryAPI } from '../services/api.service';
 import ArticleCard from '../components/ArticleCard';
-import { formatDistanceToNow } from 'date-fns';
+import { FiSearch, FiX, FiLoader } from 'react-icons/fi';
 
-const SearchPage = () => {
+const CATEGORY_ICONS = {
+  politics:'🏛️', world:'🌍', business:'📊', technology:'💻',
+  sports:'⚽', entertainment:'🎬', health:'🏥', science:'🔬',
+  education:'🎓', environment:'🌿', culture:'🎭', travel:'✈️',
+};
+
+const POPULAR_TOPICS = ['Africa', 'AI', 'Climate', 'Elections', 'Economy', 'Football', 'Health', 'Space', 'Technology', 'Kenya', 'Rwanda', 'Science'];
+
+export default function SearchPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { searchArticles, trendingArticles, categories } = useArticles();
-  const [query, setQuery] = useState('');
-  const [results, setResults] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [searched, setSearched] = useState(false);
+  const inputRef = useRef(null);
 
-  const doSearch = useCallback(async (q) => {
-    if (!q || q.trim().length < 2) return;
-    setLoading(true);
-    setError(null);
-    setSearched(true);
-    try {
-      const r = await searchArticles(q.trim());
-      setResults(r || []);
-    } catch (err) {
-      setError('Search failed. Please try again.');
-      setResults([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [searchArticles]);
+  const params   = new URLSearchParams(location.search);
+  const initQ    = params.get('q') || '';
+
+  const [query,    setQuery]    = useState(initQ);
+  const [results,  setResults]  = useState([]);
+  const [loading,  setLoading]  = useState(false);
+  const [searched, setSearched] = useState(false);
+  const [categories,setCategories]=useState([]);
+  const timerRef = useRef(null);
 
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const q = params.get('q') || '';
+    categoryAPI.getCategories()
+      .then(r => setCategories(r.data?.data || r.data || []))
+      .catch(() => {});
+    if (initQ) doSearch(initQ);
+    inputRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get('q') || '';
     setQuery(q);
     if (q) doSearch(q);
   }, [location.search]);
 
+  const doSearch = useCallback(async (q) => {
+    if (!q.trim()) { setResults([]); setSearched(false); return; }
+    setLoading(true);
+    setSearched(true);
+    try {
+      const r = await newsAPI.searchArticles(q);
+      setResults(r.data?.data || r.data || []);
+    } catch { setResults([]); }
+    finally { setLoading(false); }
+  }, []);
+
+  const handleInput = (val) => {
+    setQuery(val);
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      navigate(`/search?q=${encodeURIComponent(val.trim())}`, { replace: true });
+    }, 500);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!query.trim()) return;
-    navigate(`/search?q=${encodeURIComponent(query.trim())}`);
+    if (query.trim()) navigate(`/search?q=${encodeURIComponent(query.trim())}`);
+  };
+
+  const clearSearch = () => {
+    setQuery('');
+    setResults([]);
+    setSearched(false);
+    navigate('/search', { replace: true });
+    inputRef.current?.focus();
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Search Header */}
-      <div className="bg-white border-b border-gray-200 sticky top-16 z-30">
-        <div className="max-w-4xl mx-auto px-4 py-5">
-          <form onSubmit={handleSubmit} className="relative">
-            <FiSearch size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+    <div className="bg-neutral-50 min-h-screen">
+      {/* Hero search bar */}
+      <div className="bg-navy-900">
+        <div className="max-w-screen-xl mx-auto px-4 py-10 md:py-14">
+          <h1 className="text-white font-display font-bold text-2xl md:text-3xl mb-6 text-center">
+            Search Isooko News
+          </h1>
+          <form onSubmit={handleSubmit} className="relative max-w-2xl mx-auto">
+            <FiSearch className="absolute left-5 top-1/2 -translate-y-1/2 text-neutral-400" size={20} />
             <input
+              ref={inputRef}
               type="text"
               value={query}
-              onChange={e => setQuery(e.target.value)}
-              placeholder="Search for news, topics, authors..."
-              autoFocus
-              className="w-full pl-12 pr-24 py-4 rounded-2xl border-2 border-gray-200 bg-gray-50 text-gray-900 focus:outline-none focus:border-primary-500 focus:bg-white transition-all text-base"
+              onChange={e => handleInput(e.target.value)}
+              placeholder="Search for news, topics, categories..."
+              className="w-full pl-14 pr-14 py-4 rounded-xl bg-navy-800 border border-navy-700 text-white placeholder-neutral-500 text-base focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
             />
             {query && (
-              <button
-                type="button"
-                onClick={() => { setQuery(''); setResults([]); setSearched(false); navigate('/search'); }}
-                className="absolute right-20 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-200 transition-colors"
-              >
-                <FiX size={16} />
+              <button type="button" onClick={clearSearch} className="absolute right-5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white transition-colors">
+                <FiX size={18} />
               </button>
             )}
-            <button
-              type="submit"
-              disabled={loading || !query.trim()}
-              className="absolute right-2 top-1/2 -translate-y-1/2 px-5 py-2 bg-primary-600 text-white rounded-xl text-sm font-semibold hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {loading ? '...' : 'Search'}
-            </button>
           </form>
-        </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Loading */}
-        {loading && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[...Array(6)].map((_, i) => (
-              <div key={i} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 animate-pulse">
-                <div className="h-44 bg-gray-200" />
-                <div className="p-4 space-y-3">
-                  <div className="h-3 bg-gray-200 rounded w-1/3" />
-                  <div className="h-4 bg-gray-200 rounded w-full" />
-                  <div className="h-4 bg-gray-200 rounded w-4/5" />
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Error */}
-        {error && !loading && (
-          <div className="text-center py-12">
-            <div className="text-5xl mb-4">⚠️</div>
-            <p className="text-gray-600">{error}</p>
-          </div>
-        )}
-
-        {/* Results */}
-        {!loading && searched && !error && (
-          <>
-            <div className="mb-6 flex items-center justify-between">
-              <div>
-                <h2 className="text-xl font-bold text-gray-900">
-                  {results.length > 0
-                    ? `${results.length} result${results.length !== 1 ? 's' : ''} for "${query}"`
-                    : `No results for "${query}"`}
-                </h2>
-                {results.length > 0 && (
-                  <p className="text-sm text-gray-500 mt-0.5">Showing top matches</p>
-                )}
-              </div>
-            </div>
-
-            {results.length > 0 ? (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {results.map(a => <ArticleCard key={a.id} article={a} />)}
-              </div>
-            ) : (
-              <div className="text-center py-16 bg-white rounded-2xl border border-gray-100">
-                <div className="text-6xl mb-4">🔍</div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">No articles found</h3>
-                <p className="text-gray-500 mb-6">Try different keywords or browse by category below.</p>
-                <div className="flex flex-wrap justify-center gap-2">
-                  {categories.slice(0, 6).map(c => (
-                    <Link
-                      key={c.id}
-                      to={`/category/${c.slug}`}
-                      className="flex items-center gap-1.5 px-4 py-2 bg-gray-100 rounded-full text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
-                    >
-                      <span>{c.icon}</span> {c.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </>
-        )}
-
-        {/* Default state — show trending */}
-        {!searched && !loading && (
-          <>
-            {/* Popular searches */}
-            <div className="mb-8">
-              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Popular topics</h3>
-              <div className="flex flex-wrap gap-2">
-                {['Africa', 'Technology', 'Climate', 'Business', 'Sports', 'Health', 'Politics', 'Science', 'AI'].map(term => (
+          {/* Popular topics */}
+          {!searched && (
+            <div className="max-w-2xl mx-auto mt-6">
+              <p className="text-neutral-400 text-sm mb-3 text-center">Popular topics</p>
+              <div className="flex flex-wrap justify-center gap-2">
+                {POPULAR_TOPICS.map(t => (
                   <button
-                    key={term}
-                    onClick={() => navigate(`/search?q=${encodeURIComponent(term)}`)}
-                    className="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm text-gray-700 hover:border-primary-400 hover:text-primary-600 transition-colors shadow-sm"
+                    key={t}
+                    onClick={() => navigate(`/search?q=${encodeURIComponent(t)}`)}
+                    className="px-4 py-1.5 rounded-full bg-navy-800 text-neutral-300 text-sm font-medium hover:bg-primary-600 hover:text-white transition-colors border border-navy-700"
                   >
-                    {term}
+                    {t}
                   </button>
                 ))}
               </div>
             </div>
+          )}
+        </div>
+      </div>
 
-            {/* Browse Categories */}
-            {categories.length > 0 && (
-              <div className="mb-8">
-                <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Browse by category</h3>
-                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-                  {categories.map(cat => (
-                    <Link
-                      key={cat.id}
-                      to={`/category/${cat.slug}`}
-                      className="flex flex-col items-center p-3 bg-white rounded-xl border border-gray-100 hover:border-primary-300 hover:shadow-sm transition-all text-center"
+      <div className="max-w-screen-xl mx-auto px-4 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* Results */}
+          <div className="lg:col-span-3">
+            {loading && (
+              <div className="flex items-center gap-3 py-8 text-neutral-500">
+                <FiLoader className="animate-spin" size={20} />
+                <span>Searching for "<strong className="text-navy-900">{query}</strong>"…</span>
+              </div>
+            )}
+
+            {!loading && searched && (
+              <div className="mb-5">
+                <h2 className="font-display font-bold text-navy-900 text-xl">
+                  {results.length > 0
+                    ? <>{results.length} result{results.length !== 1 ? 's' : ''} for "<span className="text-primary-600">{query}</span>"</>
+                    : <>No results for "<span className="text-primary-600">{query}</span>"</>}
+                </h2>
+              </div>
+            )}
+
+            {!loading && results.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                {results.map(a => (
+                  <ArticleCard key={a.id} article={a} variant="default" showExcerpt={false} />
+                ))}
+              </div>
+            )}
+
+            {!loading && searched && results.length === 0 && (
+              <div className="text-center py-16">
+                <FiSearch size={48} className="mx-auto text-neutral-200 mb-4" />
+                <h3 className="font-display font-bold text-navy-900 text-xl mb-2">No articles found</h3>
+                <p className="text-neutral-500 text-sm mb-6">Try different keywords or browse our categories below</p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {POPULAR_TOPICS.map(t => (
+                    <button
+                      key={t}
+                      onClick={() => navigate(`/search?q=${encodeURIComponent(t)}`)}
+                      className="px-4 py-1.5 rounded-full border border-primary-200 text-primary-600 text-sm font-medium hover:bg-primary-50 transition-colors"
                     >
-                      <span className="text-xl mb-1">{cat.icon || '📰'}</span>
-                      <span className="text-xs font-semibold text-gray-700">{cat.name}</span>
-                    </Link>
+                      {t}
+                    </button>
                   ))}
                 </div>
               </div>
             )}
 
-            {/* Trending */}
-            {trendingArticles.length > 0 && (
-              <div>
-                <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Trending Now</h3>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {trendingArticles.slice(0, 6).map(a => <ArticleCard key={a.id} article={a} />)}
-                </div>
+            {!searched && !loading && (
+              <div className="text-center py-16 text-neutral-400">
+                <FiSearch size={48} className="mx-auto text-neutral-200 mb-4" />
+                <p className="font-semibold text-navy-900 text-lg mb-1">What are you looking for?</p>
+                <p className="text-sm">Search for articles, topics, or categories to get started.</p>
               </div>
             )}
-          </>
-        )}
+          </div>
+
+          {/* Sidebar */}
+          <aside className="lg:col-span-1 space-y-6">
+            <div className="card p-4">
+              <div className="flex items-center gap-2 mb-4">
+                <span className="w-1 h-5 bg-primary-600 rounded-full" />
+                <h3 className="font-display font-bold text-navy-900 text-sm uppercase tracking-wide">Browse Categories</h3>
+              </div>
+              <div className="space-y-1">
+                {Object.entries(CATEGORY_ICONS).map(([slug, icon]) => (
+                  <Link
+                    key={slug}
+                    to={`/category/${slug}`}
+                    className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-primary-50 hover:text-primary-700 text-neutral-700 transition-colors group"
+                  >
+                    <span>{icon}</span>
+                    <span className="text-sm font-medium capitalize">{slug}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
   );
-};
-
-export default SearchPage;
+}

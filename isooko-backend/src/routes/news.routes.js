@@ -16,14 +16,14 @@ router.get('/trending', articleController.getTrending);
 // GET /api/v1/news/search?q=... - Search articles
 router.get('/search', articleController.searchArticles);
 
-// GET /api/v1/news/:slug - Single article
-router.get('/:slug', articleController.getArticle);
-
-// GET /api/v1/news/category/:slug - Articles by category
+// GET /api/v1/news/category/:slug - Articles by category (MUST be before /:slug)
 router.get('/category/:slug', articleController.getByCategory);
 
-// GET /api/v1/news/author/:username - Articles by author
+// GET /api/v1/news/author/:username - Articles by author (MUST be before /:slug)
 router.get('/author/:username', articleController.getByAuthor);
+
+// GET /api/v1/news/:slug - Single article
+router.get('/:slug', articleController.getArticle);
 
 // Protected routes
 router.post('/', auth, admin, articleController.createArticle);

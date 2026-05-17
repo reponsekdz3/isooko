@@ -1,125 +1,176 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
+import { FiMail, FiLock, FiEye, FiEyeOff, FiArrowRight } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 const LoginPage = () => {
-  const { login } = useAuth();
-  const navigate = useNavigate();
-  const [formData, setFormData] = useState({ email: '', password: '' });
-  const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const { login }  = useAuth();
+  const navigate   = useNavigate();
+  const [form, setForm]         = useState({ email: '', password: '' });
+  const [showPass, setShowPass] = useState(false);
+  const [loading, setLoading]   = useState(false);
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handle = (e) => setForm(f => ({ ...f, [e.target.name]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!form.email || !form.password) { toast.error('Please fill in all fields'); return; }
     setLoading(true);
     try {
-      await login(formData);
+      await login(form);
       toast.success('Welcome back!');
       navigate('/');
     } catch (err) {
-      toast.error(err.message || 'Invalid email or password');
-    } finally {
-      setLoading(false);
-    }
+      toast.error(err.response?.data?.message || 'Invalid email or password');
+    } finally { setLoading(false); }
   };
 
+  const fillDemo = (email) => setForm({ email, password: 'Admin@123' });
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-primary-50 flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md">
-        {/* Card */}
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
-          {/* Header */}
-          <div className="bg-gradient-to-r from-primary-600 to-primary-700 px-8 py-8 text-white text-center">
-            <Link to="/" className="inline-flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
-                <span className="text-white font-black text-sm">I</span>
-              </div>
-              <span className="font-black text-xl">isooko</span>
-            </Link>
-            <h1 className="text-2xl font-bold">Welcome Back</h1>
-            <p className="text-primary-200 text-sm mt-1">Sign in to your account to continue</p>
+    <div className="min-h-screen bg-neutral-50 flex flex-col lg:flex-row">
+      {/* Left panel — branding */}
+      <div className="hidden lg:flex lg:w-5/12 bg-navy-900 flex-col justify-between p-12 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(37,99,235,0.25)_0%,_transparent_60%)]" />
+        <Link to="/" className="flex items-center gap-3 relative z-10">
+          <div className="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
+            <span className="text-white font-bold text-lg">I</span>
+          </div>
+          <div>
+            <span className="text-white font-display font-bold text-2xl">isooko</span>
+            <span className="block text-cyan-400 text-[10px] font-semibold uppercase tracking-widest">News Hub</span>
+          </div>
+        </Link>
+
+        <div className="relative z-10 space-y-8">
+          <div>
+            <h2 className="text-white font-display font-bold text-3xl leading-tight mb-4">
+              Trusted journalism.<br />Independent reporting.
+            </h2>
+            <p className="text-neutral-400 text-base leading-relaxed">
+              Sign in to bookmark articles, join the conversation, and personalise your news experience.
+            </p>
           </div>
 
-          {/* Form */}
-          <div className="px-8 py-8">
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
-                <div className="relative">
-                  <FiMail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white focus:border-transparent transition-all"
-                  />
-                </div>
+          <div className="space-y-4">
+            {[
+              { icon: '📰', text: 'Save articles to read later' },
+              { icon: '💬', text: 'Comment on stories' },
+              { icon: '🔔', text: 'Get personalised news alerts' },
+              { icon: '📧', text: 'Receive our daily briefing' },
+            ].map(({ icon, text }) => (
+              <div key={text} className="flex items-center gap-3">
+                <span className="w-8 h-8 bg-navy-800 rounded-lg flex items-center justify-center text-sm">{icon}</span>
+                <span className="text-neutral-300 text-sm">{text}</span>
               </div>
+            ))}
+          </div>
+        </div>
 
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-semibold text-gray-700">Password</label>
-                  <a href="/forgot-password" className="text-xs text-primary-600 hover:text-primary-800">Forgot password?</a>
-                </div>
-                <div className="relative">
-                  <FiLock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    name="password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    required
-                    autoComplete="current-password"
-                    placeholder="Your password"
-                    className="w-full pl-10 pr-10 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white focus:border-transparent transition-all"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                  >
-                    {showPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
-                  </button>
-                </div>
+        <p className="text-neutral-600 text-xs relative z-10">
+          © {new Date().getFullYear()} Isooko News Hub · All rights reserved
+        </p>
+      </div>
+
+      {/* Right panel — form */}
+      <div className="flex-1 flex items-center justify-center p-6 lg:p-12">
+        <div className="w-full max-w-md">
+          {/* Mobile logo */}
+          <Link to="/" className="flex items-center gap-2 mb-8 lg:hidden">
+            <div className="w-8 h-8 bg-primary-600 rounded flex items-center justify-center">
+              <span className="text-white font-bold text-sm">I</span>
+            </div>
+            <span className="text-navy-900 font-display font-bold text-xl">isooko</span>
+          </Link>
+
+          <h1 className="font-display font-bold text-navy-900 text-2xl md:text-3xl mb-1">Sign in</h1>
+          <p className="text-neutral-500 text-sm mb-8">
+            Don't have an account? <Link to="/register" className="text-primary-600 font-semibold hover:underline">Create one free</Link>
+          </p>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Email */}
+            <div>
+              <label className="block text-sm font-semibold text-navy-800 mb-1.5">Email address</label>
+              <div className="relative">
+                <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" size={17} />
+                <input
+                  type="email"
+                  name="email"
+                  value={form.email}
+                  onChange={handle}
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                  className="input-field pl-11"
+                />
               </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-3 bg-primary-600 text-white rounded-xl font-semibold hover:bg-primary-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                {loading ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                    Signing in...
-                  </>
-                ) : 'Sign In'}
-              </button>
-            </form>
-
-            <div className="mt-6 text-center">
-              <p className="text-gray-500 text-sm">
-                Don't have an account?{' '}
-                <Link to="/register" className="text-primary-600 font-semibold hover:text-primary-800">
-                  Create one free
-                </Link>
-              </p>
             </div>
 
-            {/* Demo credentials */}
-            <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-xl">
-              <p className="text-xs font-semibold text-amber-800 mb-2">Demo Credentials</p>
-              <p className="text-xs text-amber-700">Email: <code className="font-mono">admin@isooko.com</code></p>
-              <p className="text-xs text-amber-700">Password: <code className="font-mono">Admin@123</code></p>
+            {/* Password */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-sm font-semibold text-navy-800">Password</label>
+                <a href="#" className="text-xs text-primary-600 hover:underline">Forgot password?</a>
+              </div>
+              <div className="relative">
+                <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" size={17} />
+                <input
+                  type={showPass ? 'text' : 'password'}
+                  name="password"
+                  value={form.password}
+                  onChange={handle}
+                  placeholder="Your password"
+                  autoComplete="current-password"
+                  className="input-field pl-11 pr-11"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPass(s => !s)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700"
+                >
+                  {showPass ? <FiEyeOff size={17} /> : <FiEye size={17} />}
+                </button>
+              </div>
             </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full btn-primary btn-lg justify-center"
+            >
+              {loading ? (
+                <span className="flex items-center gap-2"><span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Signing in…</span>
+              ) : (
+                <span className="flex items-center gap-2">Sign In <FiArrowRight size={16} /></span>
+              )}
+            </button>
+          </form>
+
+          {/* Demo accounts */}
+          <div className="mt-8 p-4 rounded-xl bg-primary-50 border border-primary-100">
+            <p className="text-primary-800 text-xs font-bold uppercase tracking-wide mb-3">Demo Accounts</p>
+            <div className="space-y-2">
+              {[
+                { label: 'Admin',  email: 'admin@isooko.com' },
+                { label: 'Author', email: 'sarah@isooko.com' },
+                { label: 'Author', email: 'james@isooko.com' },
+              ].map(({ label, email }) => (
+                <button
+                  key={email}
+                  type="button"
+                  onClick={() => fillDemo(email)}
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white border border-primary-100 hover:border-primary-300 transition-colors text-sm"
+                >
+                  <div className="text-left">
+                    <span className="font-semibold text-navy-800">{label}</span>
+                    <span className="text-neutral-500 ml-2 text-xs">{email}</span>
+                  </div>
+                  <span className="text-primary-600 text-xs font-medium">Use</span>
+                </button>
+              ))}
+            </div>
+            <p className="text-primary-600 text-xs mt-2">Password: <code className="bg-primary-100 px-1 rounded">Admin@123</code></p>
           </div>
         </div>
       </div>

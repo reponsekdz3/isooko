@@ -13,6 +13,7 @@ import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import WriteArticlePage from './pages/WriteArticlePage';
+import BookmarksPage from './pages/BookmarksPage';
 import { Toaster } from 'react-hot-toast';
 
 function App() {
@@ -20,24 +21,20 @@ function App() {
     <Router>
       <AuthProvider>
         <ArticleProvider>
-          <div className="min-h-screen bg-gray-50">
+          <div className="min-h-screen bg-neutral-50 flex flex-col">
             <Header />
             <main className="flex-1">
               <Routes>
-                {/* Public routes */}
                 <Route path="/" element={<HomePage />} />
                 <Route path="/article/:slug" element={<ArticleDetailPage />} />
                 <Route path="/category/:slug" element={<CategoryPage />} />
                 <Route path="/search" element={<SearchPage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
-                
-                {/* Protected routes */}
                 <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/bookmarks" element={<BookmarksPage />} />
                 <Route path="/admin" element={<AdminDashboardPage />} />
                 <Route path="/write" element={<WriteArticlePage />} />
-                
-                {/* Redirects */}
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </main>
@@ -45,10 +42,16 @@ function App() {
             <Toaster
               position="top-right"
               toastOptions={{
-                duration: 3000,
-                style: { background: '#1f2937', color: '#f9fafb', borderRadius: '10px', fontSize: '14px' },
-                success: { iconTheme: { primary: '#10b981', secondary: '#fff' } },
-                error: { iconTheme: { primary: '#ef4444', secondary: '#fff' } },
+                duration: 3500,
+                style: {
+                  background: '#0d1f3c',
+                  color: '#f8fafc',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  border: '1px solid #1a3a6b',
+                },
+                success: { iconTheme: { primary: '#22d3ee', secondary: '#0d1f3c' } },
+                error:   { iconTheme: { primary: '#60a5fa', secondary: '#0d1f3c' } },
               }}
             />
           </div>

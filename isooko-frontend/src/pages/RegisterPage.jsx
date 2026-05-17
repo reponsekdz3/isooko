@@ -1,179 +1,210 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { FiUser, FiMail, FiLock, FiEye, FiEyeOff, FiFileText } from 'react-icons/fi';
+import { FiUser, FiMail, FiLock, FiEye, FiEyeOff, FiFileText, FiArrowRight, FiCheck } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 const RegisterPage = () => {
   const { register } = useAuth();
-  const navigate = useNavigate();
-  const [formData, setFormData] = useState({ username: '', email: '', full_name: '', password: '', confirmPassword: '', bio: '' });
-  const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const navigate     = useNavigate();
+  const [form, setForm]         = useState({ username: '', email: '', full_name: '', password: '', confirmPassword: '', bio: '' });
+  const [showPass, setShowPass] = useState(false);
+  const [showConf, setShowConf] = useState(false);
+  const [loading, setLoading]   = useState(false);
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handle = (e) => setForm(f => ({ ...f, [e.target.name]: e.target.value }));
+
+  const passwordStrength = (p) => {
+    let s = 0;
+    if (p.length >= 8) s++;
+    if (/[A-Z]/.test(p)) s++;
+    if (/[0-9]/.test(p)) s++;
+    if (/[^A-Za-z0-9]/.test(p)) s++;
+    return s;
+  };
+
+  const strength = passwordStrength(form.password);
+  const strengthLabel = ['', 'Weak', 'Fair', 'Good', 'Strong'][strength];
+  const strengthColor = ['', 'bg-neutral-300', 'bg-sky-400', 'bg-teal-500', 'bg-primary-600'][strength];
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (formData.password !== formData.confirmPassword) { toast.error('Passwords do not match'); return; }
-    if (formData.password.length < 6) { toast.error('Password must be at least 6 characters'); return; }
+    if (!form.username || !form.email || !form.full_name || !form.password) {
+      toast.error('Please fill in all required fields'); return;
+    }
+    if (form.password !== form.confirmPassword) { toast.error('Passwords do not match'); return; }
+    if (form.password.length < 8) { toast.error('Password must be at least 8 characters'); return; }
     setLoading(true);
     try {
-      await register(formData);
-      toast.success('Account created! Welcome to Isooko News.');
+      await register({ username: form.username, email: form.email, full_name: form.full_name, password: form.password, bio: form.bio });
+      toast.success('Account created! Welcome to Isooko.');
       navigate('/');
     } catch (err) {
-      toast.error(err.message || 'Registration failed. Try a different email or username.');
-    } finally {
-      setLoading(false);
-    }
+      toast.error(err.response?.data?.message || 'Registration failed. Please try again.');
+    } finally { setLoading(false); }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-primary-50 flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-lg">
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
-          {/* Header */}
-          <div className="bg-gradient-to-r from-primary-600 to-primary-700 px-8 py-8 text-white text-center">
-            <Link to="/" className="inline-flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
-                <span className="text-white font-black text-sm">I</span>
-              </div>
-              <span className="font-black text-xl">isooko</span>
-            </Link>
-            <h1 className="text-2xl font-bold">Join Isooko News</h1>
-            <p className="text-primary-200 text-sm mt-1">Create your account and start reading</p>
+    <div className="min-h-screen bg-neutral-50 flex flex-col lg:flex-row">
+      {/* Left panel */}
+      <div className="hidden lg:flex lg:w-5/12 bg-navy-900 flex-col justify-between p-12 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(37,99,235,0.25)_0%,_transparent_60%)]" />
+        <Link to="/" className="flex items-center gap-3 relative z-10">
+          <div className="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
+            <span className="text-white font-bold text-lg">I</span>
           </div>
+          <div>
+            <span className="text-white font-display font-bold text-2xl">isooko</span>
+            <span className="block text-cyan-400 text-[10px] font-semibold uppercase tracking-widest">News Hub</span>
+          </div>
+        </Link>
 
-          <div className="px-8 py-8">
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">Username *</label>
-                  <div className="relative">
-                    <FiUser size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                    <input
-                      type="text"
-                      name="username"
-                      value={formData.username}
-                      onChange={handleChange}
-                      required
-                      minLength={3}
-                      placeholder="johndoe"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white focus:border-transparent transition-all"
-                    />
-                  </div>
+        <div className="relative z-10 space-y-8">
+          <div>
+            <h2 className="text-white font-display font-bold text-3xl leading-tight mb-4">
+              Join Africa's most trusted news community.
+            </h2>
+            <p className="text-neutral-400 leading-relaxed">
+              Free account. Unlimited access. Stories that shape the world.
+            </p>
+          </div>
+          <div className="space-y-3">
+            {[
+              'Bookmark and save articles',
+              'Comment on any story',
+              'Get personalised news feeds',
+              'Receive the daily briefing',
+              'Write and publish your own articles',
+            ].map(t => (
+              <div key={t} className="flex items-center gap-3">
+                <div className="w-5 h-5 rounded-full bg-primary-600 flex items-center justify-center flex-shrink-0">
+                  <FiCheck size={11} className="text-white" />
                 </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">Full Name</label>
-                  <input
-                    type="text"
-                    name="full_name"
-                    value={formData.full_name}
-                    onChange={handleChange}
-                    placeholder="John Doe"
-                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white focus:border-transparent transition-all"
-                  />
-                </div>
+                <span className="text-neutral-300 text-sm">{t}</span>
               </div>
+            ))}
+          </div>
+        </div>
 
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Email Address *</label>
-                <div className="relative">
-                  <FiMail size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white focus:border-transparent transition-all"
-                  />
-                </div>
-              </div>
+        <p className="text-neutral-600 text-xs relative z-10">
+          © {new Date().getFullYear()} Isooko News Hub
+        </p>
+      </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">Password *</label>
-                  <div className="relative">
-                    <FiLock size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      name="password"
-                      value={formData.password}
-                      onChange={handleChange}
-                      required
-                      minLength={6}
-                      placeholder="Min 6 chars"
-                      className="w-full pl-9 pr-9 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white focus:border-transparent transition-all"
-                    />
-                    <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
-                      {showPassword ? <FiEyeOff size={15} /> : <FiEye size={15} />}
-                    </button>
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">Confirm *</label>
-                  <div className="relative">
-                    <FiLock size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      name="confirmPassword"
-                      value={formData.confirmPassword}
-                      onChange={handleChange}
-                      required
-                      placeholder="Repeat password"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white focus:border-transparent transition-all"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">Short Bio <span className="text-gray-400 font-normal">(optional)</span></label>
-                <div className="relative">
-                  <FiFileText size={15} className="absolute left-3 top-3 text-gray-400" />
-                  <textarea
-                    name="bio"
-                    value={formData.bio}
-                    onChange={handleChange}
-                    rows={2}
-                    placeholder="Tell us a little about yourself..."
-                    className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white focus:border-transparent transition-all resize-none"
-                  />
-                </div>
-              </div>
-
-              <p className="text-xs text-gray-400 leading-relaxed">
-                By creating an account, you agree to our{' '}
-                <a href="/terms" className="text-primary-600 hover:underline">Terms of Service</a>{' '}
-                and{' '}
-                <a href="/privacy" className="text-primary-600 hover:underline">Privacy Policy</a>.
-              </p>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-3 bg-primary-600 text-white rounded-xl font-semibold hover:bg-primary-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                {loading ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-                    Creating account...
-                  </>
-                ) : 'Create Account'}
-              </button>
-            </form>
-
-            <div className="mt-5 text-center">
-              <p className="text-sm text-gray-500">
-                Already have an account?{' '}
-                <Link to="/login" className="text-primary-600 font-semibold hover:text-primary-800">Sign in</Link>
-              </p>
+      {/* Right panel */}
+      <div className="flex-1 flex items-start justify-center p-6 lg:p-12 overflow-y-auto">
+        <div className="w-full max-w-md py-4">
+          <Link to="/" className="flex items-center gap-2 mb-8 lg:hidden">
+            <div className="w-8 h-8 bg-primary-600 rounded flex items-center justify-center">
+              <span className="text-white font-bold text-sm">I</span>
             </div>
-          </div>
+            <span className="text-navy-900 font-display font-bold text-xl">isooko</span>
+          </Link>
+
+          <h1 className="font-display font-bold text-navy-900 text-2xl md:text-3xl mb-1">Create account</h1>
+          <p className="text-neutral-500 text-sm mb-8">
+            Already have an account? <Link to="/login" className="text-primary-600 font-semibold hover:underline">Sign in</Link>
+          </p>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Full name */}
+            <div>
+              <label className="block text-sm font-semibold text-navy-800 mb-1.5">Full Name *</label>
+              <div className="relative">
+                <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" size={16} />
+                <input type="text" name="full_name" value={form.full_name} onChange={handle}
+                  placeholder="John Doe" className="input-field pl-11" />
+              </div>
+            </div>
+
+            {/* Username */}
+            <div>
+              <label className="block text-sm font-semibold text-navy-800 mb-1.5">Username *</label>
+              <div className="relative">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm font-medium">@</span>
+                <input type="text" name="username" value={form.username} onChange={handle}
+                  placeholder="johndoe" className="input-field pl-9" />
+              </div>
+            </div>
+
+            {/* Email */}
+            <div>
+              <label className="block text-sm font-semibold text-navy-800 mb-1.5">Email address *</label>
+              <div className="relative">
+                <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" size={16} />
+                <input type="email" name="email" value={form.email} onChange={handle}
+                  placeholder="you@example.com" className="input-field pl-11" />
+              </div>
+            </div>
+
+            {/* Password */}
+            <div>
+              <label className="block text-sm font-semibold text-navy-800 mb-1.5">Password *</label>
+              <div className="relative">
+                <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" size={16} />
+                <input type={showPass ? 'text' : 'password'} name="password" value={form.password} onChange={handle}
+                  placeholder="Minimum 8 characters" className="input-field pl-11 pr-11" />
+                <button type="button" onClick={() => setShowPass(s => !s)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700">
+                  {showPass ? <FiEyeOff size={16} /> : <FiEye size={16} />}
+                </button>
+              </div>
+              {form.password && (
+                <div className="mt-2">
+                  <div className="flex gap-1 mb-1">
+                    {[1,2,3,4].map(i => (
+                      <div key={i} className={`flex-1 h-1 rounded-full transition-colors ${i <= strength ? strengthColor : 'bg-neutral-200'}`} />
+                    ))}
+                  </div>
+                  <p className="text-xs text-neutral-500">Password strength: <span className="font-medium">{strengthLabel}</span></p>
+                </div>
+              )}
+            </div>
+
+            {/* Confirm password */}
+            <div>
+              <label className="block text-sm font-semibold text-navy-800 mb-1.5">Confirm Password *</label>
+              <div className="relative">
+                <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" size={16} />
+                <input type={showConf ? 'text' : 'password'} name="confirmPassword" value={form.confirmPassword} onChange={handle}
+                  placeholder="Repeat your password" className="input-field pl-11 pr-11" />
+                <button type="button" onClick={() => setShowConf(s => !s)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700">
+                  {showConf ? <FiEyeOff size={16} /> : <FiEye size={16} />}
+                </button>
+              </div>
+              {form.confirmPassword && form.password !== form.confirmPassword && (
+                <p className="text-sky-600 text-xs mt-1">Passwords don't match</p>
+              )}
+            </div>
+
+            {/* Bio (optional) */}
+            <div>
+              <label className="block text-sm font-semibold text-navy-800 mb-1.5">Bio <span className="text-neutral-400 font-normal">(optional)</span></label>
+              <div className="relative">
+                <FiFileText className="absolute left-4 top-3 text-neutral-400" size={16} />
+                <textarea name="bio" value={form.bio} onChange={handle}
+                  placeholder="Tell us a bit about yourself..."
+                  rows={2}
+                  className="input-field pl-11 resize-none" />
+              </div>
+            </div>
+
+            <button type="submit" disabled={loading} className="w-full btn-primary btn-lg justify-center mt-2">
+              {loading ? (
+                <span className="flex items-center gap-2"><span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Creating account…</span>
+              ) : (
+                <span className="flex items-center gap-2">Create Account <FiArrowRight size={16} /></span>
+              )}
+            </button>
+
+            <p className="text-xs text-neutral-400 text-center pt-1">
+              By creating an account you agree to our{' '}
+              <a href="#" className="text-primary-600 hover:underline">Terms of Service</a>
+              {' '}and{' '}
+              <a href="#" className="text-primary-600 hover:underline">Privacy Policy</a>
+            </p>
+          </form>
         </div>
       </div>
     </div>
