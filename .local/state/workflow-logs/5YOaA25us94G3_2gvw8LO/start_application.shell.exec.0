@@ -1,0 +1,114 @@
+
+> isooko-frontend@1.0.0 dev
+> vite
+
+[1G[0K
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J
+  [32m[1mVITE[22m v4.5.14[39m  [2mready in [0m[1m595[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5000[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://172.31.64.2:[1m5000[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh[22m[2m to show help[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m7:33:54 PM[22m [33m[1m[vite][22m[39m [33mwarning: [33mThe character "}" is not valid inside a JSX element[33m
+159|              </button>
+160|            </div>
+161|          )}
+   |           ^
+162|        </div>
+163|      </div>);
+[39m
+  Plugin: [35mvite:esbuild[39m
+  File: [36m/home/runner/workspace/isooko-frontend/src/pages/SearchPage.jsx[39m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m7:33:54 PM[22m [31m[1m[vite][22m[39m [31mInternal server error: [postcss] Cannot find module '@tailwindcss/typography'
+Require stack:
+- /home/runner/workspace/isooko-frontend/tailwind.config.js[39m
+  Plugin: [35mvite:css[39m
+  File: [36m/home/runner/workspace/isooko-frontend/src/index.css[39m
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1207:15)
+      at Function.resolve (node:internal/modules/helpers:193:19)
+      at _resolve (/home/runner/workspace/isooko-frontend/node_modules/jiti/dist/jiti.js:1:246378)
+      at jiti (/home/runner/workspace/isooko-frontend/node_modules/jiti/dist/jiti.js:1:249092)
+      at /home/runner/workspace/isooko-frontend/tailwind.config.js:124:5
+      at evalModule (/home/runner/workspace/isooko-frontend/node_modules/jiti/dist/jiti.js:1:251913)
+      at jiti (/home/runner/workspace/isooko-frontend/node_modules/jiti/dist/jiti.js:1:249841)
+      at /home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/lib/load-config.js:53:30
+      at loadConfig (/home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/lib/load-config.js:55:6)
+      at getTailwindConfig (/home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/lib/setupTrackingContext.js:74:116)
+      at /home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/lib/setupTrackingContext.js:103:92
+      at /home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/processTailwindFeatures.js:46:11
+      at plugins (/home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/plugin.js:38:69)
+      at LazyResult.runOnRoot (/home/runner/workspace/isooko-frontend/node_modules/postcss/lib/lazy-result.js:361:16)
+      at LazyResult.runAsync (/home/runner/workspace/isooko-frontend/node_modules/postcss/lib/lazy-result.js:290:26)
+      at LazyResult.async (/home/runner/workspace/isooko-frontend/node_modules/postcss/lib/lazy-result.js:192:30)
+      at LazyResult.then (/home/runner/workspace/isooko-frontend/node_modules/postcss/lib/lazy-result.js:449:17)
+[postcss] Cannot find module '@tailwindcss/typography'
+Require stack:
+- /home/runner/workspace/isooko-frontend/tailwind.config.js

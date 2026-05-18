@@ -1,0 +1,116 @@
+
+  ╔══════════════════════════════════════════╗
+  ║        📰 Isooko News Hub               ║
+  ║        Server running on port 3001        ║
+  ║        Environment: development              ║
+  ╚══════════════════════════════════════════╝
+  
+[0mGET / [33m404[0m 2.988 ms - 47[0m
+[0mGET /favicon.ico [33m404[0m 0.571 ms - 58[0m
+ValidationError: The 'X-Forwarded-For' header is set but the Express 'trust proxy' setting is false (default). This could indicate a misconfiguration which would prevent express-rate-limit from accurately identifying users. See https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/ for more information.
+    at Object.xForwardedForHeader [90m(/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:185:13[90m)[39m
+    at wrappedValidations.<computed> [as xForwardedForHeader] [90m(/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:397:22[90m)[39m
+    at Object.keyGenerator [90m(/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:658:20[90m)[39m
+    at [90m/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:710:32
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async [90m/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:691:5 {
+  code: [32m'ERR_ERL_UNEXPECTED_X_FORWARDED_FOR'[39m,
+  help: [32m'https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/'[39m
+}
+[0mGET /api/v1/news/trending [36m304[0m 31.302 ms - -[0m
+[0mGET /api/v1/news/ [32m200[0m 29.747 ms - 52495[0m
+[0mGET /api/v1/news/?limit=8&sort=latest [32m200[0m 7.475 ms - 52495[0m
+[0mGET /api/v1/news/featured [32m200[0m 5.633 ms - 8921[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [32m200[0m 7.944 ms - 52495[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [32m200[0m 7.036 ms - 52495[0m
+[0mGET /api/v1/categories/ [32m200[0m 1.790 ms - 3156[0m
+[0mGET /api/v1/news/ [36m304[0m 4.701 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 3.169 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 1.452 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sort=latest [36m304[0m 3.988 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 3.741 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 4.270 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.632 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 1.620 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 2.104 ms - -[0m
+[0mGET /api/v1/news/trending [32m200[0m 4.811 ms - 26[0m
+[0mGET /api/v1/news/ [32m200[0m 9.710 ms - 52495[0m
+[0mGET /api/v1/news/featured [32m200[0m 9.954 ms - 8921[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [32m200[0m 12.400 ms - 52495[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [32m200[0m 12.694 ms - 52495[0m
+[0mGET /api/v1/categories/ [32m200[0m 7.799 ms - 3156[0m
+[0mGET /api/v1/news/trending [36m304[0m 7.564 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 11.751 ms - -[0m
+[0mGET /api/v1/news/ [36m304[0m 15.705 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 17.415 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sort=latest [32m200[0m 57.050 ms - 52495[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 13.777 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 2.873 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.661 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.472 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sort=latest [36m304[0m 11.048 ms - -[0m
+[0mGET /api/v1/news/ [36m304[0m 31.178 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 26.900 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sort=latest [36m304[0m 26.332 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 1.964 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 8.320 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 8.186 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 1.429 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.752 ms - -[0m
+[0mGET /api/v1/news/ [36m304[0m 4.308 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sort=latest [36m304[0m 4.551 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 2.016 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 3.851 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 4.011 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 1.814 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.690 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.833 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 27.568 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 20.252 ms - -[0m
+[0mGET /api/v1/news/ [36m304[0m 39.785 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 26.596 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 28.562 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sort=latest [36m304[0m 37.500 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 1.680 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.708 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 1.737 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 5.809 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sort=latest [36m304[0m 8.553 ms - -[0m
+[0mGET /api/v1/news/ [36m304[0m 5.997 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 5.249 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 1.170 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.887 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.834 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 2.205 ms - -[0m
+[0mGET /api/v1/news/ [36m304[0m 4.927 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 6.884 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 6.846 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 4.912 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sort=latest [36m304[0m 4.971 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 1.530 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.462 ms - -[0m
+[0mGET /api/v1/news/ [36m304[0m 4.395 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 6.534 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 7.677 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 1.707 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sort=latest [36m304[0m 7.104 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 4.527 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 5.402 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.892 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.612 ms - -[0m
+[0mGET /api/v1/news/ [36m304[0m 12.946 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sort=latest [36m304[0m 13.925 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 7.144 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 8.184 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 6.224 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 1.480 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 3.579 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 6.972 ms - -[0m
+[0mGET /api/v1/news/ [36m304[0m 9.383 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sort=latest [36m304[0m 8.737 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 4.551 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 3.871 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 1.195 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.450 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 2.748 ms - -[0m
+SIGTERM received, shutting down gracefully

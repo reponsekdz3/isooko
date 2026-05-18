@@ -1,0 +1,17 @@
+
+  ╔══════════════════════════════════════════╗
+  ║        📰 Isooko News Hub               ║
+  ║        Server running on port 3001        ║
+  ║        Environment: development              ║
+  ╚══════════════════════════════════════════╝
+  
+[0mGET /api/v1/news/featured [36m304[0m 49.426 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 88.014 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 42.882 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 92.759 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 80.621 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 86.557 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 2.613 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 6.267 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 5.478 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 5.850 ms - -[0m

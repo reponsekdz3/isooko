@@ -1,0 +1,38 @@
+
+  ╔══════════════════════════════════════════╗
+  ║        📰 Isooko News Hub               ║
+  ║        Server running on port 3001        ║
+  ║        Environment: development              ║
+  ╚══════════════════════════════════════════╝
+  
+ValidationError: The 'X-Forwarded-For' header is set but the Express 'trust proxy' setting is false (default). This could indicate a misconfiguration which would prevent express-rate-limit from accurately identifying users. See https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/ for more information.
+    at Object.xForwardedForHeader [90m(/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:185:13[90m)[39m
+    at wrappedValidations.<computed> [as xForwardedForHeader] [90m(/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:397:22[90m)[39m
+    at Object.keyGenerator [90m(/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:658:20[90m)[39m
+    at [90m/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:710:32
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async [90m/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:691:5 {
+  code: [32m'ERR_ERL_UNEXPECTED_X_FORWARDED_FOR'[39m,
+  help: [32m'https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/'[39m
+}
+[0mGET /api/v1/categories/ [32m200[0m 87.474 ms - 2117[0m
+[0mGET /api/v1/news/trending [32m200[0m 93.877 ms - 26[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [32m200[0m 103.179 ms - 36051[0m
+[0mGET /api/v1/news/featured [32m200[0m 114.201 ms - 7312[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [32m200[0m 90.381 ms - 36051[0m
+[0mGET /api/v1/categories/ [36m304[0m 2.014 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 2.300 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 4.837 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 2.574 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 3.660 ms - -[0m
+[0mGET /api/v1/news/trending [32m200[0m 15.365 ms - 26[0m
+[0mGET /api/v1/categories/ [32m200[0m 21.685 ms - 2117[0m
+[0mGET /api/v1/news/featured [32m200[0m 27.748 ms - 7312[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [32m200[0m 23.973 ms - 36051[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [32m200[0m 79.204 ms - 36051[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.841 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 0.967 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 1.210 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 3.199 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 2.961 ms - -[0m
+SIGTERM received, shutting down gracefully

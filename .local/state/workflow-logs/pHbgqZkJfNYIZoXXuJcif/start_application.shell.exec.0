@@ -1,0 +1,406 @@
+[1G[0K⠙[1G[0K
+> isooko-frontend@1.0.0 dev
+> vite
+
+[1G[0K⠙[1G[0K
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J
+  [32m[1mVITE[22m v4.5.14[39m  [2mready in [0m[1m1032[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5000[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://172.31.71.162:[1m5000[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh[22m[2m to show help[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:35:12 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2mtailwind.config.js[22m
+[postcss] /home/runner/workspace/isooko-frontend/src/index.css:1:1: The `bg-background` class does not exist. If `bg-background` is a custom class, make sure it is defined within a `@layer` directive.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:35:14 AM[22m [31m[1m[vite][22m[39m [31mInternal server error: [postcss] /home/runner/workspace/isooko-frontend/src/index.css:1:1: The `bg-background` class does not exist. If `bg-background` is a custom class, make sure it is defined within a `@layer` directive.[39m
+  Plugin: [35mvite:css[39m
+  File: [36m/home/runner/workspace/isooko-frontend/src/index.css[39m:1:1
+[33m  1  |  @tailwind base;
+     |   ^
+  2  |  @tailwind components;
+  3  |  @tailwind utilities;[39m
+      at Input.error (/home/runner/workspace/isooko-frontend/node_modules/postcss/lib/input.js:135:16)
+      at AtRule.error (/home/runner/workspace/isooko-frontend/node_modules/postcss/lib/node.js:146:32)
+      at processApply (/home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/lib/expandApplyAtRules.js:380:29)
+      at /home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/lib/expandApplyAtRules.js:551:9
+      at /home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/processTailwindFeatures.js:55:50
+      at async plugins (/home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/plugin.js:38:17)
+      at async LazyResult.runAsync (/home/runner/workspace/isooko-frontend/node_modules/postcss/lib/lazy-result.js:293:11)
+      at async compileCSS (file:///home/runner/workspace/isooko-frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:38904:25)
+      at async TransformContext.transform (file:///home/runner/workspace/isooko-frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:38301:56)
+      at async Object.transform (file:///home/runner/workspace/isooko-frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:44356:30)
+      at async loadAndTransform (file:///home/runner/workspace/isooko-frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:55088:29)
+      at async viteTransformMiddleware (file:///home/runner/workspace/isooko-frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:64699:32)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:35:15 AM[22m [31m[1m[vite][22m[39m [31mInternal server error: [postcss] /home/runner/workspace/isooko-frontend/src/index.css:1:1: The `bg-background` class does not exist. If `bg-background` is a custom class, make sure it is defined within a `@layer` directive.[39m
+  Plugin: [35mvite:css[39m
+  File: [36m/home/runner/workspace/isooko-frontend/src/index.css[39m:1:1
+[33m  1  |  @tailwind base;
+     |   ^
+  2  |  @tailwind components;
+  3  |  @tailwind utilities;[39m
+      at Input.error (/home/runner/workspace/isooko-frontend/node_modules/postcss/lib/input.js:135:16)
+      at AtRule.error (/home/runner/workspace/isooko-frontend/node_modules/postcss/lib/node.js:146:32)
+      at processApply (/home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/lib/expandApplyAtRules.js:380:29)
+      at /home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/lib/expandApplyAtRules.js:551:9
+      at /home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/processTailwindFeatures.js:55:50
+      at async plugins (/home/runner/workspace/isooko-frontend/node_modules/tailwindcss/lib/plugin.js:38:17)
+      at async LazyResult.runAsync (/home/runner/workspace/isooko-frontend/node_modules/postcss/lib/lazy-result.js:293:11)
+      at async compileCSS (file:///home/runner/workspace/isooko-frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:38904:25)
+      at async TransformContext.transform (file:///home/runner/workspace/isooko-frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:38301:56)
+      at async Object.transform (file:///home/runner/workspace/isooko-frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:44356:30)
+      at async loadAndTransform (file:///home/runner/workspace/isooko-frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:55088:29)
+      at async viteTransformMiddleware (file:///home/runner/workspace/isooko-frontend/node_modules/vite/dist/node/chunks/dep-827b23df.js:64699:32) [33m(x2)[39m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:35:41 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:39:41 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:40:49 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Header.jsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:41:56 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Footer.jsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:42:33 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/ArticleCard.jsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:43:14 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/HomePage.jsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:44:27 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/ArticleDetailPage.jsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:45:06 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/CategoryPage.jsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:45:33 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/SearchPage.jsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:46:12 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LoginPage.jsx, /src/index.css[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:46:40 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/RegisterPage.jsx, /src/index.css[22m

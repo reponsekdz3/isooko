@@ -1,0 +1,47 @@
+
+  ╔══════════════════════════════════════════╗
+  ║        📰 Isooko News Hub               ║
+  ║        Server running on port 3001        ║
+  ║        Environment: development              ║
+  ╚══════════════════════════════════════════╝
+  
+ValidationError: The 'X-Forwarded-For' header is set but the Express 'trust proxy' setting is false (default). This could indicate a misconfiguration which would prevent express-rate-limit from accurately identifying users. See https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/ for more information.
+    at Object.xForwardedForHeader [90m(/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:185:13[90m)[39m
+    at wrappedValidations.<computed> [as xForwardedForHeader] [90m(/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:397:22[90m)[39m
+    at Object.keyGenerator [90m(/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:658:20[90m)[39m
+    at [90m/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:710:32
+[90m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+    at async [90m/home/runner/workspace/isooko-backend/[39mnode_modules/[4mexpress-rate-limit[24m/dist/index.cjs:691:5 {
+  code: [32m'ERR_ERL_UNEXPECTED_X_FORWARDED_FOR'[39m,
+  help: [32m'https://express-rate-limit.github.io/ERR_ERL_UNEXPECTED_X_FORWARDED_FOR/'[39m
+}
+[0mGET /api/v1/news/featured [36m304[0m 40.255 ms - -[0m
+[0mGET /api/v1/news/ [32m200[0m 83.703 ms - 52495[0m
+[0mGET /api/v1/news/trending [36m304[0m 94.399 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [32m200[0m 72.420 ms - 52495[0m
+[0mGET /api/v1/news/?limit=16&sortBy=published_at&order=DESC [32m200[0m 79.572 ms - 52495[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [32m200[0m 74.045 ms - 52495[0m
+[0mGET /api/v1/categories/ [36m304[0m 1.354 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 1.652 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 2.763 ms - -[0m
+[0mGET /api/v1/news/ [36m304[0m 4.802 ms - -[0m
+[0mGET /api/v1/news/?limit=16&sortBy=published_at&order=DESC [36m304[0m 3.684 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 5.004 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 3.328 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 1.257 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 1.599 ms - -[0m
+[0mGET /api/v1/news/category/world?limit=4 [36m304[0m 2.749 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 2.788 ms - -[0m
+[0mGET /api/v1/news/category/business?limit=4 [36m304[0m 3.117 ms - -[0m
+[0mGET /api/v1/news/category/sports?limit=4 [32m200[0m 3.810 ms - 4921[0m
+[0mGET /api/v1/news/category/politics?limit=4 [36m304[0m 5.659 ms - -[0m
+[0mGET /api/v1/news/category/environment?limit=4 [36m304[0m 3.658 ms - -[0m
+[0mGET /api/v1/news/category/culture?limit=4 [36m304[0m 2.271 ms - -[0m
+[0mGET /api/v1/news/category/travel?limit=4 [36m304[0m 2.176 ms - -[0m
+[0mGET /api/v1/news/category/world?limit=4 [36m304[0m 2.628 ms - -[0m
+[0mGET /api/v1/news/category/business?limit=4 [36m304[0m 2.250 ms - -[0m
+[0mGET /api/v1/news/category/politics?limit=4 [36m304[0m 3.853 ms - -[0m
+[0mGET /api/v1/news/category/environment?limit=4 [36m304[0m 1.882 ms - -[0m
+[0mGET /api/v1/news/category/sports?limit=4 [36m304[0m 2.095 ms - -[0m
+[0mGET /api/v1/news/category/culture?limit=4 [36m304[0m 2.555 ms - -[0m
+[0mGET /api/v1/news/category/travel?limit=4 [36m304[0m 2.116 ms - -[0m

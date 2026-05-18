@@ -1,0 +1,78 @@
+
+  ╔══════════════════════════════════════════╗
+  ║        📰 Isooko News Hub               ║
+  ║        Server running on port 3001        ║
+  ║        Environment: development              ║
+  ╚══════════════════════════════════════════╝
+  
+[0mGET /api/v1/news/featured [32m200[0m 206.526 ms - 26[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [32m200[0m 264.211 ms - 108[0m
+[0mGET /api/v1/news/trending [32m200[0m 268.678 ms - 26[0m
+[0mGET /api/v1/categories/ [32m200[0m 283.639 ms - 26[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [32m200[0m 289.536 ms - 108[0m
+[0mGET /api/v1/news/featured [36m304[0m 4.319 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 7.599 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 4.587 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 3.244 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 6.744 ms - -[0m
+[0mGET /api/v1/news/featured [32m200[0m 31.842 ms - 7312[0m
+[0mGET /api/v1/news/trending [32m200[0m 35.169 ms - 26[0m
+[0mGET /api/v1/news/featured [36m304[0m 17.995 ms - -[0m
+[0mGET /api/v1/categories/ [32m200[0m 50.573 ms - 2117[0m
+[0mGET /api/v1/news/trending [36m304[0m 18.186 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [32m200[0m 56.442 ms - 36051[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [32m200[0m 63.834 ms - 36051[0m
+[0mGET /api/v1/categories/ [36m304[0m 2.776 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 8.444 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 8.881 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 33.706 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 34.173 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 15.625 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 16.842 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 59.221 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 63.346 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 69.008 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 3.307 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 4.991 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 4.331 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 4.330 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 3.965 ms - -[0m
+[0mGET /api/v1/news/category/technology?page=1&limit=12 [32m200[0m 9.748 ms - 3561[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 9.365 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 7.941 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 3.898 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 4.789 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 3.902 ms - -[0m
+[0mGET /api/v1/news/category/technology?page=1&limit=12 [36m304[0m 5.881 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 6.652 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 7.190 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 6.020 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 32.693 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 90.074 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 100.928 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 75.383 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 119.849 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 122.191 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 4.959 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 10.487 ms - -[0m
+[0mGET /api/v1/news/featured [36m304[0m 5.671 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 6.224 ms - -[0m
+[0mGET /api/v1/news/openai-gpt5-most-powerful-ai-model [32m200[0m 177.998 ms - 2509[0m
+[0mPOST /api/v1/views [33m400[0m 0.557 ms - 52[0m
+[0mGET /api/v1/comments/article/2 [32m200[0m 2.272 ms - 26[0m
+[0mGET /api/v1/news/?category=2&limit=6 [32m200[0m 6.635 ms - 36051[0m
+[0mGET /api/v1/news/openai-gpt5-most-powerful-ai-model [32m200[0m 46.503 ms - 2509[0m
+[0mGET /api/v1/comments/article/2 [36m304[0m 8.856 ms - -[0m
+[0mGET /api/v1/news/?category=2&limit=6 [32m200[0m 8.881 ms - 36051[0m
+[0mPOST /api/v1/views [33m400[0m 0.529 ms - 52[0m
+[0mGET /api/v1/news/featured [32m200[0m 6.009 ms - 7312[0m
+[0mGET /api/v1/news/trending [36m304[0m 16.464 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [32m200[0m 17.886 ms - 36051[0m
+[0mGET /api/v1/categories/ [36m304[0m 17.167 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [32m200[0m 21.039 ms - 36051[0m
+[0mGET /api/v1/news/featured [36m304[0m 2.234 ms - -[0m
+[0mGET /api/v1/news/trending [36m304[0m 6.225 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=published_at&order=DESC [36m304[0m 8.990 ms - -[0m
+[0mGET /api/v1/news/?limit=8&sortBy=view_count&order=DESC [36m304[0m 9.621 ms - -[0m
+[0mGET /api/v1/categories/ [36m304[0m 4.417 ms - -[0m
+SIGTERM received, shutting down gracefully
